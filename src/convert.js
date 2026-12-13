@@ -14,9 +14,8 @@ export function pointsToViewport(points, options = {}) {
         viewportWidth = 100,
         keepViewportScale = false,
         bounds = null,
+        flipY = true,
     } = options;
-
-    points = transform.rotatePoints2D(points, 180);
 
     let activeBounds = bounds;
     if (keepViewportScale && !activeBounds) {
@@ -24,7 +23,7 @@ export function pointsToViewport(points, options = {}) {
         activeBounds = [maxR, -maxR, maxR, -maxR];
     }
 
-    points = transform.normalizePoints(points, activeBounds);
+    points = transform.normalizePoints(points, activeBounds, flipY);
     points = transform.addDefaultPointData(points, pointData);
 
     let viewport = Array.from({ length: viewportHeight }, () =>

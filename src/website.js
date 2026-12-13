@@ -200,7 +200,7 @@ export async function elementToAscii(element, options = {}) {
 
   const asciiString = convert.viewportPipelineHelper({
     pointSource: points,
-    pointsAngle: 180,
+    flipY: false,
     viewportWidth,
     viewportHeight,
   });

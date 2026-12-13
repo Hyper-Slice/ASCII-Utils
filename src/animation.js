@@ -32,6 +32,10 @@ export class animation{
 
     start(sourceSetter){
         this.stop();
+        if((this.rewind&&this.reset)||(!this.reset&&!this.rewind)){
+            this.reset=true;
+            this.rewind=false;
+        }
         const animate= (timeStamp)=>{
 
             if(this.previousTimeStamp===null){
@@ -44,25 +48,28 @@ export class animation{
                 const frame=this.frames[this.currentFrame];
                 sourceSetter(frame);
             
-                if(this.reset){
-                    this.currentFrame= (this.currentFrame+1)% this.frames.length;
-                }
+                if(this.frames.length>1){
+                    if(this.reset){
+                        this.currentFrame= (this.currentFrame+1)% this.frames.length;
+                    }
 
-                if(this.rewind){
-                    if(this.currentFrame>=this.frames.length-1){
-                        this.rewinding=true;
+                    if(this.rewind){
+                        if(this.currentFrame>=this.frames.length-1){
+                            this.rewinding=true;
+                        }
+                        else if(this.currentFrame<=0){
+                            this.rewinding=false;
+                        }
+                        if(this.rewinding){
+                            this.currentFrame--;
+                        }
+                        if(!this.rewinding){
+                            this.currentFrame++;
+                        }
+        
                     }
-                    else if(this.currentFrame<=0){
-                        this.rewinding=false;
-                    }
-                    if(this.rewinding){
-                        this.currentFrame--;
-                    }
-                    if(!this.rewinding){
-                        this.currentFrame++;
-                    }
-     
                 }
+               
             }
             this.requestId=requestAnimationFrame(animate);
 
