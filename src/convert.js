@@ -46,17 +46,13 @@ export function pointsToViewport(points, options = {}) {
 
 
 //returns a string version of the viewport(work in progress)
-export function viewportToString(viewport){
-    return viewport.map(row=>
+export function viewportToString(viewport, options = {}) {
+    const {
+        xScan = (row) => row.map(point => point.char).join(''),
+        yScan = (rows) => rows.join('\n'),
+    } = options;
 
-        row.map(point=>
-            
-        point.char)
-
-        .join('')
-
-    )
-    .join('\n');
+    return yScan(viewport.map((row, y) => xScan(row, y)), viewport);
 }
 
 
@@ -82,5 +78,5 @@ export function viewportPipelineHelper(options = {}) {
     const viewport = pointsToViewport(rotatedPoints, options);
     const rotatedViewport = transform.rotateViewport(viewport, viewportAngle, defaultPointData);
 
-    return viewportToString(rotatedViewport);
+    return viewportToString(rotatedViewport,options);
 }
