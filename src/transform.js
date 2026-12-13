@@ -1,41 +1,6 @@
-//string transforms
 
 
-//flips ascii arrays around (supposed to be used with prerender ascii )
-export function transposeStringArray(array){
-    let invArray=[];
-    for (let x = 0; x < array[0].length; x++) {
-            let invString='';
-
-        for (let y = 0; y < array.length; y++) {
-            invString+=array[y][x];
-        }
-        invArray.push(invString)
-    }
-    return invArray;
- }
-// reverses a string and joins back up using a provided delim
-export function reverseString(string,delim=''){
-    return Array.from(string).reverse().join(delim);
-}
-
-//replaces the start a string array by delim position 
-export function replaceStringStart(lines,priChar=' ',indexChar='*',stopBefore=0) {
-
-    return lines.map((currentLine) => {
-        let charIndex=currentLine.indexOf(indexChar);
-        charIndex-=stopBefore;
-
-        if(charIndex<0){return currentLine}
-        return priChar.repeat(charIndex)+currentLine.slice(charIndex,currentLine.length);
-    });
-}
-
-
-// point transforms
-
-
-// transposes point x and y swaps 
+// transposes point, x and y swaps 
 export function transposePoints2D(points){
     for (let index = 0; index < points.length; index++) {
         const point = points[index];
@@ -62,26 +27,19 @@ export function rotatePoints2D(points,angle){
 }
 
 //normalizes points to a 0-1 scale
-export function normalizePoints(points){
-
-    const bounds = getBounds(points);
+export function normalizePoints(points, customBounds = null) {
+    const bounds = customBounds || getBounds(points);
     let [xMax, xMin, yMax, yMin] = bounds;
-    
-    const xOffset=Math.abs(xMin);
-    const yOffset=Math.abs(yMin);
-    if(xoffset>0){
-        xoffset=0;
-    }
-    if(yOffset>0){
-        yOffset=0;
-    }
 
-    points=offsetPoints(points,xOffset,yOffset);
+    const xOffset = Math.abs(xMin);
+    const yOffset = Math.abs(yMin);
 
-    xMax=xMax+xOffset;
-    yMax=yMax+yOffset;
+    points = offsetPoints(points, xOffset, yOffset);
 
-    return points.map(point=>{
+    xMax = xMax + xOffset;
+    yMax = yMax + yOffset;
+
+    return points.map(point => {
         point[0] = xMax === 0 ? 0 : point[0] / xMax;
         point[1] = yMax === 0 ? 0 : point[1] / yMax;
         return point;
@@ -143,7 +101,7 @@ export function rotateViewport(viewport,angle,defaultPointData={}){
             
             rotatedWidth=Math.round(rotatedWidth+wPivot);
             rotatedHeight=Math.round(rotatedHeight+hPivot);
-            if(rotatedWidth>0&&rotatedHeight>0){
+            if(rotatedWidth>=0&&rotatedHeight>=0){
 
                 if(rotatedWidth<row.length&&rotatedHeight<viewport.length){
                 newViewport[rotatedHeight][rotatedWidth]=point;
@@ -180,4 +138,9 @@ export function getBounds(points){
 
 //       0    1    2    3
 return [xMax,xMin,yMax,yMin]
+}
+
+// combines points + offset on new points
+export function CombinePoints(points,xOffset,yOffset,basePoints){
+    return [...offsetPoints(points,xOffset,yOffset),...basePoints];
 }

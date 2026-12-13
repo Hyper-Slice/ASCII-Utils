@@ -1,14 +1,9 @@
-//imports
-
-import * as convert from "./convert.js";
-import * as transform from "./transform.js";
-
 
 
 // takes a callback function that returns points for a input value for a set of numbers(cartesian)
 export function genPoints(options={}){
     const {
-        sampleFunction,// the function you want to sample 
+        sampleFunction=line,// the function you want to sample 
         rangeRestriction=rangeClip, // the function that restricts the sample function output 
         xAxisBounds=[-15,15],
         yAxisBounds=[-15,15],
@@ -27,7 +22,7 @@ export function genPoints(options={}){
             for(let index = 0; index < output.length; index++) {
 
                 let point = output[index];
-                point[1]=rangeRestriction(point[1],Math.abs(yAxisBounds[0]));
+                point[1]=rangeRestriction(point[1],yAxisBounds);
                 if (output.flat(Infinity).every(Number.isFinite)){
 
                     points.push(point);
@@ -38,7 +33,7 @@ export function genPoints(options={}){
 
         else{
             // single output point
-            output[1]=rangeRestriction(output[1],Math.abs(yAxisBounds[0]));
+            output[1]=rangeRestriction(output[1],yAxisBounds);
             if(output.flat(Infinity).every(Number.isFinite)){
                 
                 points.push(output);
@@ -71,7 +66,7 @@ export function genShape(options={}){
           }
           
         }else{
-            const segmentPoints=genPoints({...segment,...options,xAxisBounds:[Math.min(xStart,xEnd),Math.max(xStart,xEnd)]});
+            const segmentPoints=genPoints({...options,...segment,xAxisBounds:[Math.min(xStart,xEnd),Math.max(xStart,xEnd)]});
 
             if(xStart>xEnd){segmentPoints.reverse()};
 

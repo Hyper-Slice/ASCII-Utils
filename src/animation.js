@@ -1,7 +1,6 @@
 import * as convert from "./convert.js";
 
 
-
 export function captureAnimationFrames(options={}){
     const {
         animationRate,//the rate at which this parameter changes
@@ -41,7 +40,7 @@ export class animation{
             const elapsed =timeStamp-this.previousTimeStamp;
 
             if(elapsed >=this.interval){
-                this.previousTimeStamp= timeStamp - (elapsed % this.frameInterval);
+                this.previousTimeStamp= timeStamp - (elapsed % this.interval);
                 const frame=this.frames[this.currentFrame];
                 sourceSetter(frame);
             
@@ -50,7 +49,7 @@ export class animation{
                 }
 
                 if(this.rewind){
-                    if(this.currentFrame>=this.frames.length){
+                    if(this.currentFrame>=this.frames.length-1){
                         this.rewinding=true;
                     }
                     else if(this.currentFrame<=0){
@@ -101,10 +100,10 @@ export function animationToJson(animation){
 
 }
 
-export function loadJsonAnimationFile(JsonAnimation,filename="animation.json"){
+export function SaveJsonAnimationFile(JsonAnimation,filename="animation.json"){
     
-    const json= loadJsonAnimation(JsonAnimation);
-    const blob= new Blob([json],{type:'application/json'});
+    const jsonString= animationToJson(JsonAnimation);
+    const blob= new Blob([jsonString],{type:'application/json'});
     const link=document.createElement('a');
     
     link.href= URL.createObjectURL(blob);
@@ -113,7 +112,9 @@ export function loadJsonAnimationFile(JsonAnimation,filename="animation.json"){
     document.body.appendChild(link);
     link.click();
 
-    document.body.remove(link);
+    document.body.removeChild(link);
     URL.revokeObjectURL(link.href);
 }
+
+
 
