@@ -48,11 +48,11 @@ export function pointsToViewport(points, options = {}) {
 //returns a string version of the viewport(work in progress)
 export function viewportToString(viewport, options = {}) {
     const {
-        xScan = (row) => row.map(point => point.char).join(''),
-        yScan = (rows) => rows.join('\n'),
+        cellSelector = (row) => row.map(point => point.char).join(''),
+        rowSelector = (rows) => rows.join('\n'),
     } = options;
 
-    return yScan(viewport.map((row, y) => xScan(row, y)), viewport);
+    return rowSelector(viewport.map((row, y) => cellSelector(row, y)), viewport);
 }
 
 
