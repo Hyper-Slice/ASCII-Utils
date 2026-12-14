@@ -1,8 +1,26 @@
+/**
+ * @file transform.js
+ * @description Utility functions for transforming 2D point data and viewports.
+ */
+
+/**
+ * Transposes point coordinates by swapping x and y.
+ *
+ * @param {Array<Array<*>>} points - Array of points.
+ * @returns {Array<Array<*>>}
+ */
 // transposes point, x and y swaps 
 export function transposePoints2D(points) {
     return points.map(point => [point[1], point[0], ...point.slice(2)]);
 }
 
+/**
+ * Rotates points around the origin by a given angle in degrees.
+ *
+ * @param {Array<Array<*>>} points - Array of points.
+ * @param {number} angle - Rotation angle in degrees.
+ * @returns {Array<Array<*>>}
+ */
 //rotates points based on a angle given in degrees(NOTE! rotating the points means that the viewport will autoscale the points to fit the rotated version)
 export function rotatePoints2D(points, angle) {
     const degrees = angle * (Math.PI / 180);
@@ -18,6 +36,14 @@ export function rotatePoints2D(points, angle) {
     });
 }
 
+/**
+ * Normalizes points to a 0‑1 scale, optionally flipping Y.
+ *
+ * @param {Array<Array<*>>} points - Array of points.
+ * @param {Array<number>|null} [customBounds=null] - Optional custom bounds.
+ * @param {boolean} [flipY=true] - Whether to flip the Y axis.
+ * @returns {Array<Array<*>>}
+ */
 //normalizes points to a 0-1 scale
 export function normalizePoints(points, customBounds = null, flipY = true) {
     const bounds = customBounds || getBounds(points);
@@ -43,6 +69,14 @@ export function normalizePoints(points, customBounds = null, flipY = true) {
     });
 }
 
+/**
+ * Offsets points by given x and y amounts.
+ *
+ * @param {Array<Array<*>>} points - Array of points.
+ * @param {number} xOffset - Horizontal offset.
+ * @param {number} yOffset - Vertical offset.
+ * @returns {Array<Array<*>>}
+ */
 //moves a set of points by a offset
 export function offsetPoints(points, xOffset, yOffset) {
     return points.map(point => [
@@ -52,6 +86,13 @@ export function offsetPoints(points, xOffset, yOffset) {
     ]);
 }
 
+/**
+ * Ensures each point has a default pointData object.
+ *
+ * @param {Array<Array<*>>} points - Array of points.
+ * @param {Object} [pointData={}] - Default data to merge.
+ * @returns {Array<Array<*>>}
+ */
 //adds a default pointData value to points [x,y,pointData]
 export function addDefaultPointData(points, pointData = {}) {
     const {
@@ -64,15 +105,17 @@ export function addDefaultPointData(points, pointData = {}) {
     });
 }
 
-
+/**
+ * Rotates a viewport grid by a given angle.
+ *
+ * @param {Array<Array<Object>>} viewport - 2D array of point data.
+ * @param {number} angle - Rotation angle in degrees.
+ * @param {Object} [emptyPointData={}] - Default point data for empty cells.
+ * @returns {Array<Array<Object>>}
+ */
 //viewport transforms 
-export function rotateViewport(viewport, angle, defaultPointData = {}) {
-    const {
-        emptyPointData = {
-            char: " ",
-        },
-    } = defaultPointData;
-
+export function rotateViewport(viewport, angle, emptyPointData = {char:" "}) {
+ 
     let newViewport = viewport.map(row =>
         Array.from({ length: row.length }, () => ({ ...emptyPointData }))
     );
@@ -103,7 +146,12 @@ export function rotateViewport(viewport, angle, defaultPointData = {}) {
     return newViewport;
 }
 
-
+/**
+ * Calculates bounds of a point set.
+ *
+ * @param {Array<Array<*>>} points - Array of points.
+ * @returns {[number, number, number, number]} [xMax, xMin, yMax, yMin]
+ */
 //helper functions
 
 //finds the minimum x and y value as well as the maximum x and y value returns an array containing these values 
@@ -128,8 +176,18 @@ export function getBounds(points) {
     return [xMax, xMin, yMax, yMin];
 }
 
+/**
+ * Combines points with an offset and a base point set.
+ *
+ * @param {Array<Array<*>>} points - Array of points to offset.
+ * @param {number} xOffset - Horizontal offset.
+ * @param {number} yOffset - Vertical offset.
+ * @param {Array<Array<*>>} basePoints - Base point set to combine.
+ * @returns {Array<Array<*>>}
+ */
 // combines points + offset on new points
-export function CombinePoints(points, xOffset, yOffset, basePoints) {
+export function combinePoints(points, xOffset, yOffset, basePoints) {
     const clonedBasePoints = basePoints.map(point => [...point]);
     return [...offsetPoints(points, xOffset, yOffset), ...clonedBasePoints];
 }
+

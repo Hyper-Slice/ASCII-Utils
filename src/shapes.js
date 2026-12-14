@@ -1,5 +1,26 @@
+/**
+ * @file shapes.js
+ * @description Utility functions for generating point data from mathematical functions and predefined shapes.
+ */
 
-
+/**
+ * @typedef {Object} Segment
+ * @property {number[]} origin
+ * @property {number[]} endPoint
+ * @property {number} m
+ * @property {number} c
+ */
+/**
+ * Generates an array of points for a given function.
+ *
+ * @param {Object} [options={}] - Options for point generation.
+ * @param {function(number, Object): Array|Array[]} [options.sampleFunction=line] - The function to sample.
+ * @param {function(number, Array): number} [options.rangeRestriction=rangeClip] - Function that restricts output values.
+ * @param {number[]} [options.xAxisBounds=[-15,15]] - Minimum and maximum x values.
+ * @param {number[]} [options.yAxisBounds=[-15,15]] - Minimum and maximum y values.
+ * @param {number} [options.samplingResolution=1] - Step size along the x‑axis.
+ * @returns {Array<Array<number>>} Array of points.
+ */
 // takes a callback function that returns points for a input value for a set of numbers(cartesian)
 export function genPoints(options={}){
     const {
@@ -43,6 +64,14 @@ export function genPoints(options={}){
     return(points);
 }
 
+/**
+ * Converts a list of shape segments into a flat array of points.
+ *
+ * @param {Object} [options={}] - Options for shape generation.
+ * @param {Array<Array<Array<number>>>} [options.shape=triangle] - Shape segment list.
+ * @param {number} [options.samplingResolution=1] - Step size for sampling along each segment.
+ * @returns {Array<Array<number>>} Array of points representing the shape.
+ */
 // takes a shape list and converts it to points
 export function genShape(options={}){
     const {
@@ -75,10 +104,18 @@ export function genShape(options={}){
         
     });
     
-
+    
     return points.flat();
 }
 
+/**
+ * Creates a line segment object with linear equation parameters.
+ *
+ * @param {Object} [line={}] - Segment definition.
+ * @param {Array<number>} [line.origin=[0,0]] - Starting coordinate.
+ * @param {Array<number>} [line.endPoint=[1,1]] - Ending coordinate.
+ * @returns {{origin: Array<number>, endPoint: Array<number>, m: number, c: number}} Segment data.
+ */
 export function addSegment(line={}){
     const {
         origin=[0,0],
@@ -93,16 +130,33 @@ export function addSegment(line={}){
 
 //range restrictions 
 
+/**
+ * Clamps a value within a given threshold range.
+ *
+ * @param {number} value - The value to clamp.
+ * @param {number[]} threshold - [min, max] bounds.
+ * @returns {number}
+ */
 export function rangeClamp(value,threshold){
     return Math.min(threshold[1],Math.max(value,threshold[0]));
 }
 
+/**
+ * Returns Infinity if value lies outside the threshold, otherwise the value.
+ *
+ * @param {number} value - Value to test.
+ * @param {number[]} threshold - [min, max] bounds.
+ * @returns {number}
+ */
 export function rangeClip(value,threshold){
     return (value>threshold[1])||(value<threshold[0])? +Infinity : value;
 }
 
 //shape lists (note Ai generated im to lazy to do all that)
 
+/**
+ * @type {Array<Segment>}
+ */
 // Triangle
 export const triangle = [
     addSegment({ origin: [-6, -4], endPoint: [6, -4] }),
@@ -110,7 +164,9 @@ export const triangle = [
     addSegment({ origin: [0, 6], endPoint: [-6, -4] }),
 ];
 
-
+/**
+ * @type {Array<Segment>}
+ */
 // Rectangle
 export const rectangle = [
     addSegment({ origin: [-7, -4], endPoint: [7, -4] }),
@@ -119,7 +175,9 @@ export const rectangle = [
     addSegment({ origin: [-7, 4], endPoint: [-7, -4] }),
 ];
 
-
+/**
+ * @type {Array<Segment>}
+ */
 // Diamond
 export const diamond = [
     addSegment({ origin: [0, 7], endPoint: [6, 0] }),
@@ -128,7 +186,9 @@ export const diamond = [
     addSegment({ origin: [-6, 0], endPoint: [0, 7] }),
 ];
 
-
+/**
+ * @type {Array<Segment>}
+ */
 // House
 export const house = [
     // Outer house
@@ -155,7 +215,9 @@ export const house = [
     addSegment({ origin: [3, 0.25], endPoint: [6, 0.25] }),
 ];
 
-
+/**
+ * @type {Array<Segment>}
+ */
 //cube 
 export const cube = [
     // Front face
@@ -177,7 +239,9 @@ export const cube = [
     addSegment({ origin: [-5, 5], endPoint: [-2, 8] }),
 ]
 
-
+/**
+ * @type {Array<Segment>}
+ */
 // Hexagon
 export const hexagon = [
     addSegment({ origin: [-4, 7], endPoint: [4, 7] }),
@@ -188,7 +252,9 @@ export const hexagon = [
     addSegment({ origin: [-8, 0], endPoint: [-4, 7] }),
 ];
 
-
+/**
+ * @type {Array<Segment>}
+ */
 // Arrow
 export const arrow = [
     addSegment({ origin: [-8, 0], endPoint: [5, 0] }),
@@ -196,7 +262,9 @@ export const arrow = [
     addSegment({ origin: [5, 0], endPoint: [1, -4] }),
 ];
 
-
+/**
+ * @type {Array<Segment>}
+ */
 // Cross
 export const cross = [
     addSegment({ origin: [-6, -2], endPoint: [-2, -2] }),
@@ -213,7 +281,9 @@ export const cross = [
     addSegment({ origin: [-6, 2], endPoint: [-6, -2] }),
 ];
 
-
+/**
+ * @type {Array<Segment>}
+ */
 // Star
 export const star = [
     addSegment({ origin: [0, 8], endPoint: [2, 2] }),
@@ -232,7 +302,12 @@ export const star = [
 
 //math functions 
 
-
+/**
+ * Calculates sine wave points.
+ * @param {number} x
+ * @param {Object} [options={}] - Frequency, amplitude, offset.
+ * @returns {[number, number]}
+ */
 //(cartesian)
 export function sin(x,options={}){
     const {
@@ -244,6 +319,12 @@ export function sin(x,options={}){
     return [x,y];
 }
 
+/**
+ * Calculates cosine wave points.
+ * @param {number} x
+ * @param {Object} [options={}] - Frequency, amplitude, offset.
+ * @returns {[number, number]}
+ */
 export function cos(x,options={}){
     const {
         freq=0.1,
@@ -254,6 +335,12 @@ export function cos(x,options={}){
     return [x,y];
 }
 
+/**
+ * Calculates tangent wave points.
+ * @param {number} x
+ * @param {Object} [options={}] - Frequency, amplitude, offset.
+ * @returns {[number, number]}
+ */
 export function tan(x,options={}){
     const {
         freq=0.1,
@@ -264,6 +351,12 @@ export function tan(x,options={}){
     return [x,y];
 }
 
+/**
+ * Calculates parabola points.
+ * @param {number} x
+ * @param {Object} [options={}] - Coefficients a,b,c.
+ * @returns {[number, number]}
+ */
 export function parabola(x,options={}){
     const {
         a=1,
@@ -274,6 +367,12 @@ export function parabola(x,options={}){
     return [x,y];
 }
 
+/**
+ * Calculates line points.
+ * @param {number} x
+ * @param {Object} [options={}] - Slope m and intercept c.
+ * @returns {[number, number]}
+ */
 export function line(x,options={}){
     const {
         m=1,
@@ -283,6 +382,12 @@ export function line(x,options={}){
     return [x,y];
 }
 
+/**
+ * Calculates hyperbola points.
+ * @param {number} x
+ * @param {Object} [options={}] - Coefficients a,b,c.
+ * @returns {[number, number]}
+ */
 export function hyperbola(x,options={}){
     const {
         a=1,
@@ -293,6 +398,12 @@ export function hyperbola(x,options={}){
     return [x,y];
 }
 
+/**
+ * Calculates exponential points.
+ * @param {number} x
+ * @param {Object} [options={}] - Coefficients a,b,c.
+ * @returns {[number, number]}
+ */
 export function exponential(x,options={}){
     const {
         a=1,
@@ -303,6 +414,12 @@ export function exponential(x,options={}){
     return [x,y];
 }
 
+/**
+ * Calculates Euler's exponential points.
+ * @param {number} x
+ * @param {Object} [options={}] - Coefficients a,b,c.
+ * @returns {[number, number]}
+ */
 export function euler(x,options={}){
     const {
         a=1,
@@ -313,6 +430,12 @@ export function euler(x,options={}){
     return [x,y];
 }
 
+/**
+ * Calculates cubic polynomial points.
+ * @param {number} x
+ * @param {Object} [options={}] - Coefficients a,b,c,d.
+ * @returns {[number, number]}
+ */
 export function cubic(x,options={}){
     const {
         a=1,
@@ -324,6 +447,12 @@ export function cubic(x,options={}){
     return [x,y];
 }
 
+/**
+ * Calculates circle points.
+ * @param {number} x
+ * @param {Object} [options={}] - Radius r.
+ * @returns {[number, number][]}
+ */
 export function circle(x,options={}){
     const {
         r=1,
@@ -331,3 +460,4 @@ export function circle(x,options={}){
     const y=Math.sqrt(r**2-x**2)
     return [[x,y],[x,-y]];
 }
+
