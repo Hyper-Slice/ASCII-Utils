@@ -19,10 +19,10 @@ Everything in **ASCII-Utils** flows through a simple 4-step pipeline (`viewportP
 4. **Render / Animate**: The 2D grid is flattened into a newline-separated string (`convert.js`), or captured across multiple frames and played back over time (`animation.js`).
 
 ## Examples
-![Giphy](https://media.giphy.com/media/L4rRrkRCcO4ftj1CLU/giphy.gif
+![Giphy](https://media.giphy.com/media/L4rRrkRCcO4ftj1CLU/giphy.gif)
 
 
-
+```
                                           *                                       
                                           *                                       
                                           *                                       
@@ -58,7 +58,7 @@ Everything in **ASCII-Utils** flows through a simple 4-step pipeline (`viewportP
                                         *                                        
                                         *                                        
                                         *                     
-
+```
 ## Quick Start
 ```javascript
 import { viewportPipelineHelper, shapes } from 'ascii-utils';
