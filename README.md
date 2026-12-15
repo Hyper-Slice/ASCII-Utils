@@ -21,7 +21,6 @@ Everything in **ASCII-Utils** flows through a simple 4-step pipeline (`viewportP
 ## Examples
 ![Giphy](https://media.giphy.com/media/L4rRrkRCcO4ftj1CLU/giphy.gif)
 
-
 ```
                                           *                                       
                                           *                                       

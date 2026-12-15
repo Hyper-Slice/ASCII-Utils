@@ -194,7 +194,7 @@ export async function elementToCanvas(element, options = {}) {
   `;
 
   const svgBlob = new Blob([svgString], { type: "image/svg+xml;charset=utf-8" });
-  const url = URL.createObjectURL(svgBlob);
+  const url  = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svgString)}`;
   const img = new Image();
 
   try {
