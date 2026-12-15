@@ -19,46 +19,45 @@ Everything in **ASCII-Utils** flows through a simple 4-step pipeline (`viewportP
 4. **Render / Animate**: The 2D grid is flattened into a newline-separated string (`convert.js`), or captured across multiple frames and played back over time (`animation.js`).
 
 ## Examples
-
-<iframe src="https://giphy.com/embed/L4rRrkRCcO4ftj1CLU" width="480" height="384" style="" frameBorder="0" class="giphy-embed" allowFullScreen></iframe><p><a href="https://giphy.com/gifs/L4rRrkRCcO4ftj1CLU">via GIPHY</a></p>
-
+![Giphy](https://media.giphy.com/media/L4rRrkRCcO4ftj1CLU/giphy.gif
 
 
-                                        *                                       
-                                        *                                       
-                                        *                                       
-                                        *                                       
-                                        *                                       
-                                        *                                       
-                                        *                                       
-                                        *                                       
-                                        *                                       
-                                        *                                       
-                                        *                                       
-                                        *                                       
-                                        *                                       
-                                        **                                      
-                                         **                                     
-                                          *******                               
-************************************            ********************************
-                                   ****                                         
-                                      *                                         
-                                      **                                        
-                                       *                                        
-                                       *                                        
-                                       *                                        
-                                       *                                        
-                                       *                                        
-                                       *                                        
-                                       *                                        
-                                       *                                        
-                                       *                                        
-                                       *                                        
-                                       *                                        
-                                       *                                        
-                                       *                                        
-                                       *                                        
-                                       *                     
+
+                                          *                                       
+                                          *                                       
+                                          *                                       
+                                          *                                       
+                                          *                                       
+                                          *                                       
+                                          *                                       
+                                          *                                       
+                                          *                                       
+                                          *                                       
+                                          *                                       
+                                          *                                       
+                                          *                                       
+                                          **                                      
+                                          **                                     
+                                            *******                               
+  ************************************            ********************************
+                                    ****                                         
+                                        *                                         
+                                        **                                        
+                                        *                                        
+                                        *                                        
+                                        *                                        
+                                        *                                        
+                                        *                                        
+                                        *                                        
+                                        *                                        
+                                        *                                        
+                                        *                                        
+                                        *                                        
+                                        *                                        
+                                        *                                        
+                                        *                                        
+                                        *                                        
+                                        *                     
 
 ## Quick Start
 ```javascript
