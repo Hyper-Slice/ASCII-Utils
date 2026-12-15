@@ -20,15 +20,45 @@ Everything in **ASCII-Utils** flows through a simple 4-step pipeline (`viewportP
 
 ## Examples
 
-```text
-[Your ASCII Example 1 Here]
+<iframe src="https://giphy.com/embed/L4rRrkRCcO4ftj1CLU" width="480" height="384" style="" frameBorder="0" class="giphy-embed" allowFullScreen></iframe><p><a href="https://giphy.com/gifs/L4rRrkRCcO4ftj1CLU">via GIPHY</a></p>
 
-```
 
-```text
-[Your ASCII Example 2 Here]
 
-```
+                                        *                                       
+                                        *                                       
+                                        *                                       
+                                        *                                       
+                                        *                                       
+                                        *                                       
+                                        *                                       
+                                        *                                       
+                                        *                                       
+                                        *                                       
+                                        *                                       
+                                        *                                       
+                                        *                                       
+                                        **                                      
+                                         **                                     
+                                          *******                               
+************************************            ********************************
+                                   ****                                         
+                                      *                                         
+                                      **                                        
+                                       *                                        
+                                       *                                        
+                                       *                                        
+                                       *                                        
+                                       *                                        
+                                       *                                        
+                                       *                                        
+                                       *                                        
+                                       *                                        
+                                       *                                        
+                                       *                                        
+                                       *                                        
+                                       *                                        
+                                       *                                        
+                                       *                     
 
 ## Quick Start
 ```javascript
