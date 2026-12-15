@@ -64,8 +64,12 @@ export function canvasToPoints(canvas, options = {}) {
   const { width, height } = canvas;
 
   if (width === 0 || height === 0) return [];
-
-  const rawImageData = ctx.getImageData(0, 0, width, height).data;
+  let rawImageData;
+  try {
+    rawImageData = ctx.getImageData(0, 0, width, height).data;
+      } catch (e) {
+    throw new Error("Failed to gather image data from canvas", {cause:e});
+  }
   const points = [];
 
   for (let y = 0; y < height; y++) {
@@ -193,15 +197,17 @@ export async function elementToCanvas(element, options = {}) {
     </svg>
   `;
 
-  const svgBlob = new Blob([svgString], { type: "image/svg+xml;charset=utf-8" });
+ 
   const url  = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svgString)}`;
   const img = new Image();
 
   try {
     await loadImg(img, url);
     return imageToCanvas(img, { canvas, widthFactor, scaleFactor });
-  } finally {
-    URL.revokeObjectURL(url);
+  } 
+  catch(e){
+    throw new Error("Failed to load image", {cause:e});
+    
   }
 }
 
